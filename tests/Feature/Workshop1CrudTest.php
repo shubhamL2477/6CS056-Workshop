@@ -83,5 +83,4 @@ class Workshop1CrudTest extends TestCase
 
         $this->assertDatabaseMissing('courses', ['id' => $course->id]);
     }
-
 }
