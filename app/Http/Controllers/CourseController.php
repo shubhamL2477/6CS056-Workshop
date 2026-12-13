@@ -4,13 +4,14 @@ namespace App\Http\Controllers;
 
 use App\Models\Course;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 
 class CourseController extends Controller
 {
     public function index()
     {
-        return view('course.list', ['courses' => Course::all()]);
+        return view('course.list', ['courses' => $this->courseQuery()->latest()->get()]);
     }
 
     public function create()
@@ -21,6 +22,8 @@ class CourseController extends Controller
     public function store(Request $request)
     {
         $course = Course::create($request->validate($this->rules()));
+        $course->user()->associate($request->user());
+        $course->save();
 
         return redirect()
             ->route('courses.index')
@@ -29,16 +32,21 @@ class CourseController extends Controller
 
     public function show(Course $course)
     {
+        Gate::authorize('manage-course', $course);
+
         return view('course.detail', ['course' => $course]);
     }
 
     public function edit(Course $course)
     {
+        Gate::authorize('manage-course', $course);
+
         return view('course.edit', ['course' => $course]);
     }
 
     public function update(Request $request, Course $course)
     {
+        Gate::authorize('manage-course', $course);
         $course->update($request->validate($this->rules()));
 
         return redirect()
@@ -48,11 +56,35 @@ class CourseController extends Controller
 
     public function destroy(Course $course)
     {
+        Gate::authorize('manage-course', $course);
         $course->delete();
 
         return redirect()
             ->route('courses.index')
             ->with('success', 'Course deleted successfully!');
+    }
+
+    public function search(Request $request)
+    {
+        $search = $request->string('search')->trim()->toString();
+        $courses = $this->courseQuery()
+            ->when($search !== '', fn ($query) => $query->where('name', 'like', "%{$search}%"))
+            ->latest()
+            ->get();
+
+        return response()->json($courses);
+    }
+
+    private function courseQuery()
+    {
+        return $this->user()->isAdmin()
+            ? Course::query()
+            : $this->user()->courses();
+    }
+
+    private function user()
+    {
+        return request()->user();
     }
 
     private function rules(): array
