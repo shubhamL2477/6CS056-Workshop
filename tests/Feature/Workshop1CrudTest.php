@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Course;
 use App\Models\Student;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -51,4 +52,36 @@ class Workshop1CrudTest extends TestCase
         $this->assertDatabaseHas('courses', ['name' => 'Laravel Fundamentals', 'difficulty' => 'Easy']);
         $this->get(route('courses.index'))->assertOk()->assertSee('Laravel Fundamentals');
     }
+
+    public function test_course_can_be_updated_and_deleted(): void
+    {
+        $course = Course::create([
+            'name' => 'Old Course',
+            'description' => 'Old description',
+            'duration' => 4,
+            'fee' => 100.00,
+            'difficulty' => 'Easy',
+            'is_active' => true,
+        ]);
+
+        $this->put(route('courses.update', $course->id), [
+            'name' => 'Updated Course',
+            'description' => 'Updated description',
+            'duration' => 6,
+            'fee' => 150.00,
+            'difficulty' => 'Medium',
+            'is_active' => 1,
+        ])->assertRedirect(route('courses.show', $course->id));
+
+        $this->assertDatabaseHas('courses', [
+            'name' => 'Updated Course',
+            'difficulty' => 'Medium',
+        ]);
+
+        $this->delete(route('courses.destroy', $course->id))
+            ->assertRedirect(route('courses.index'));
+
+        $this->assertDatabaseMissing('courses', ['id' => $course->id]);
+    }
+
 }
