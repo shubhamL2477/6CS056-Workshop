@@ -8,7 +8,6 @@ use Illuminate\Validation\Rule;
 
 Route::get('/', fn () => view('welcome'));
 
-// Workshop 1 intentionally keeps CRUD logic in routes.
 Route::get('/students', function () {
     return view('student.list', ['students' => Student::all()]);
 })->name('students.index');
@@ -73,9 +72,11 @@ Route::get('/courses/create', fn () => view('course.create'))
 Route::post('/courses', function (Request $request) {
     $validated = $request->validate([
         'name' => ['required', 'string', 'max:255'],
+        'description' => ['required', 'string', 'max:2000'],
         'duration' => ['required', 'integer', 'min:1'],
         'fee' => ['required', 'numeric', 'min:0'],
         'difficulty' => ['required', Rule::in(['Easy', 'Medium', 'Hard'])],
+        'is_active' => ['required', 'boolean'],
     ]);
 
     $course = Course::create($validated);
@@ -97,9 +98,11 @@ Route::put('/courses/{id}', function (Request $request, $id) {
 
     $validated = $request->validate([
         'name' => ['required', 'string', 'max:255'],
+        'description' => ['required', 'string', 'max:2000'],
         'duration' => ['required', 'integer', 'min:1'],
         'fee' => ['required', 'numeric', 'min:0'],
         'difficulty' => ['required', Rule::in(['Easy', 'Medium', 'Hard'])],
+        'is_active' => ['required', 'boolean'],
     ]);
 
     $course->update($validated);
