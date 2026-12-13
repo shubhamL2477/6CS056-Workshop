@@ -1,11 +1,14 @@
-<!DOCTYPE html>
-<html lang="en">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Student Details</title></head>
-<body>
-<nav><a href="{{ route('students.index') }}">Students</a> | <a href="{{ route('courses.index') }}">Courses</a></nav>
-<h1>Student Details</h1>
-@if (session('success'))<p>{{ session('success') }}</p>@endif
-<p><strong>ID:</strong> {{ $student->id }}</p><p><strong>Name:</strong> {{ $student->name }}</p><p><strong>Email:</strong> {{ $student->email }}</p><p><strong>Phone:</strong> {{ $student->phone }}</p><p><strong>Address:</strong> {{ $student->address ?: 'Not provided' }}</p><p><strong>Date of Birth:</strong> {{ $student->date_of_birth ?: 'Not provided' }}</p>
-<p><a href="{{ route('students.edit', $student->id) }}">Edit Student</a></p><p><a href="{{ route('students.index') }}">Back to Students</a></p>
-</body>
-</html>
+<x-layouts.app title="Student Details">
+    <h1>Student Details</h1>
+    <p><strong>ID:</strong> {{ $student->id }}</p>
+    <p><strong>Name:</strong> {{ $student->name }}</p>
+    <p><strong>Email:</strong> {{ $student->email }}</p>
+    <p><strong>Phone:</strong> {{ $student->phone }}</p>
+    <p><strong>Address:</strong> {{ $student->address ?: 'Not provided' }}</p>
+    <p><strong>Date of Birth:</strong> {{ $student->date_of_birth?->format('d M Y') ?: 'Not provided' }}</p>
+    <p><strong>Age:</strong> {{ $student->age ?? 'Not available' }}</p>
+    <div class="actions">
+        <a href="{{ route('students.edit', $student) }}" class="btn">Edit Student</a>
+        <a href="{{ route('students.index') }}">Back to Students</a>
+    </div>
+</x-layouts.app>
