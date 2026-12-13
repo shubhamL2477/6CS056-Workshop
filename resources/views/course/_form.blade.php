@@ -7,23 +7,23 @@
 <x-form-input name="duration" label="Duration (weeks)" type="number" min="1" :value="$course->duration" required />
 <x-form-input name="fee" label="Fee" type="number" step="0.01" min="0" :value="$course->fee" required />
 
-<div class="form-group">
-    <label for="difficulty">Difficulty</label>
-    <select id="difficulty" name="difficulty" required>
+<div class="space-y-1.5">
+    <label for="difficulty" class="block text-sm font-medium text-slate-700">Difficulty</label>
+    <select id="difficulty" name="difficulty" required class="block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm shadow-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200">
         @foreach (['Easy', 'Medium', 'Hard'] as $level)
             <option value="{{ $level }}" @selected(old('difficulty', $course->difficulty) === $level)>{{ $level }}</option>
         @endforeach
     </select>
     @error('difficulty')
-        <p class="error">{{ $message }}</p>
+        <p class="text-sm text-red-600">{{ $message }}</p>
     @enderror
 </div>
 
-<div class="form-group checkbox">
+<div class="flex items-center gap-2">
     <input type="hidden" name="is_active" value="0">
     <input type="checkbox" id="is_active" name="is_active" value="1" @checked(old('is_active', $course->is_active))>
-    <label for="is_active">Active</label>
+    <label for="is_active" class="text-sm font-medium text-slate-700">Active</label>
     @error('is_active')
-        <p class="error">{{ $message }}</p>
+        <p class="text-sm text-red-600">{{ $message }}</p>
     @enderror
 </div>

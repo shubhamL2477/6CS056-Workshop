@@ -18,14 +18,14 @@ function renderStudents(students) {
     }
 
     return students.map((student) => `
-        <tr>
-            <td>${student.id}</td>
-            <td>${escapeStudentHtml(student.name)}</td>
-            <td>${escapeStudentHtml(student.email)}</td>
-            <td>${escapeStudentHtml(student.phone)}</td>
-            <td class="actions">
-                <a href="/students/${student.id}">View</a>
-                <a href="/students/${student.id}/edit">Edit</a>
+        <tr class="border-t border-slate-200 transition hover:bg-slate-50">
+            <td class="whitespace-nowrap px-4 py-3">${student.id}</td>
+            <td class="whitespace-nowrap px-4 py-3 font-medium text-slate-900">${escapeStudentHtml(student.name)}</td>
+            <td class="whitespace-nowrap px-4 py-3">${escapeStudentHtml(student.email)}</td>
+            <td class="whitespace-nowrap px-4 py-3">${escapeStudentHtml(student.phone)}</td>
+            <td class="whitespace-nowrap px-4 py-3">
+                <a class="mr-3 font-medium text-blue-600 hover:text-blue-800" href="/students/${student.id}">View</a>
+                <a class="font-medium text-blue-600 hover:text-blue-800" href="/students/${student.id}/edit">Edit</a>
             </td>
         </tr>`).join('');
 }

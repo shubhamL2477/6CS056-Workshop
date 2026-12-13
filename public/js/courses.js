@@ -13,20 +13,20 @@ function escapeHtml(value) {
 
 function buildCourseRow(course) {
     return `
-        <tr>
-            <td>${course.id}</td>
-            <td>${escapeHtml(course.name)}</td>
-            <td>${course.duration} weeks</td>
-            <td>Rs. ${Number(course.fee).toFixed(2)}</td>
-            <td>${escapeHtml(course.difficulty)}</td>
-            <td>${course.is_active ? 'Yes' : 'No'}</td>
-            <td class="actions">
-                <a href="/courses/${course.id}">View</a>
-                <a href="/courses/${course.id}/edit">Edit</a>
-                <form action="/courses/${course.id}" method="POST" class="inline-form" onsubmit="return confirm('Are you sure you want to delete this record?')">
+        <tr class="border-t border-slate-200 transition hover:bg-slate-50">
+            <td class="whitespace-nowrap px-4 py-3">${course.id}</td>
+            <td class="whitespace-nowrap px-4 py-3 font-medium text-slate-900">${escapeHtml(course.name)}</td>
+            <td class="whitespace-nowrap px-4 py-3">${course.duration} weeks</td>
+            <td class="whitespace-nowrap px-4 py-3">Rs. ${Number(course.fee).toFixed(2)}</td>
+            <td class="whitespace-nowrap px-4 py-3">${escapeHtml(course.difficulty)}</td>
+            <td class="whitespace-nowrap px-4 py-3">${course.is_active ? 'Yes' : 'No'}</td>
+            <td class="whitespace-nowrap px-4 py-3">
+                <a class="mr-3 font-medium text-blue-600 hover:text-blue-800" href="/courses/${course.id}">View</a>
+                <a class="mr-3 font-medium text-blue-600 hover:text-blue-800" href="/courses/${course.id}/edit">Edit</a>
+                <form action="/courses/${course.id}" method="POST" class="inline" onsubmit="return confirm('Are you sure you want to delete this record?')">
                     <input type="hidden" name="_token" value="${csrfToken}" autocomplete="off">
                     <input type="hidden" name="_method" value="DELETE">
-                    <button type="submit" class="btn btn-danger">Delete</button>
+                    <button type="submit" class="rounded-md bg-red-600 px-3 py-2 text-sm font-medium text-white hover:bg-red-700">Delete</button>
                 </form>
             </td>
         </tr>`;
